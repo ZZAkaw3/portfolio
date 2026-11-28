@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAFAFA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111111'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FAFAFA' font-family='system-ui,sans-serif' font-weight='800' font-size='13'%3E%D0%98%D0%93%3C/text%3E%3C/svg%3E">
+<title>Илья Гончаров — создание сайтов для локального бизнеса</title>
+<meta name="description" content="Разрабатываю современные сайты для локального бизнеса: автосервисы и СТО, цветочные студии, кофейни. Три готовых демонстрационных проекта, адаптация под смартфоны и удобная связь с клиентами.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Илья Гончаров — создание сайтов для локального бизнеса">
+<meta property="og:description" content="Разрабатываю современные сайты для локального бизнеса: автосервисы и СТО, цветочные студии, кофейни. Три готовых демонстрационных проекта, адаптация под смартфоны и удобная связь с клиентами.">
+<meta property="og:url" content="https://zzakaw3.github.io/portfolio/">
+<meta property="og:image" content="https://zzakaw3.github.io/portfolio/public/images/vertex-motors-desktop.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAFA;
+  --surface:#FFFFFF;
+  --surface-soft:#F3F3F2;
+  --fg:#111111;
+  --fg-2:#525252;
+  --mut:#737373;
+  --line:#E5E5E5;
+  --line-strong:#CFCFCF;
+  --inv-bg:#111111;
+  --inv-fg:#FAFAFA;
+  --radius-sm:10px;
+  --radius-md:16px;
+  --radius-lg:24px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--safe-top) + 84px);
+  -webkit-text-size-adjust:100%;
+  overflow-x:clip;
+}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:clip;
+  padding-bottom:var(--safe-bottom);
+}
+body.menu-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,3.2vw,36px)}
+
+/* ===== Header & Mobile Navigation ===== */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  padding-top:var(--safe-top);
+  background:rgba(250,250,250,.88);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:72px;
+  gap:20px;
+}
+.logo{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  font-weight:800;
+  font-size:16px;
+  letter-spacing:-.025em;
+  white-space:nowrap;
+}
+.logo i{
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  border-radius:7px;
+  background:var(--fg);
+  color:var(--bg);
+  font-style:normal;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.02em;
+  transition:transform .3s var(--ease);
+}
+.logo:hover i{transform:scale(1.04)}
+
+.nav-desktop{
+  display:flex;
+  align-items:center;
+  gap:32px;
+  font-size:14px;
+  font-weight:500;
+  color:var(--fg-2);
+}
+.nav-desktop a{
+  position:relative;
+  padding:6px 0;
+  transition:color .2s ease;
+}
+.nav-desktop a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:2px;
+  height:1px;
+  background:var(--fg);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .3s var(--ease);
+}
+.nav-desktop a:hover{color:var(--fg)}
+.nav-desktop a:hover::after{transform:scaleX(1)}
+
+.header-actions{display:flex;align-items:center;gap:10px}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:14px 24px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:14px;
+  line-height:1;
+  letter-spacing:-.01em;
+  border:1px solid var(--fg);
+  transition:transform .28s var(--ease),background .25s ease,color .25s ease,border-color .25s ease;
+  white-space:nowrap;
+}
+.btn svg{
+  width:15px;
+  height:15px;
+  flex:none;
+  transition:transform .28s var(--ease);
+}
+.btn:hover svg.arrow-r{transform:translateX(3px)}
+.btn:hover svg.arrow-ur{transform:translate(2px,-2px)}
+.btn.dark{background:var(--fg);color:var(--bg)}
+.btn.dark:hover{background:#262626;border-color:#262626;transform:translateY(-1px)}
+.btn.light{background:transparent;color:var(--fg);border-color:var(--line-strong)}
+.btn.light:hover{border-color:var(--fg);background:var(--fg);color:var(--bg);transform:translateY(-1px)}
+.btn.sm{padding:10px 18px;font-size:13px}
+
+/* Mobile Menu Button */
+.burger{
+  display:none;
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:5px;
+  transition:border-color .2s ease;
+}
+.burger:hover{border-color:var(--fg)}
+.burger span{
+  display:block;
+  width:18px;
+  height:1.5px;
+  background:var(--fg);
+  border-radius:2px;
+  transition:transform .3s var(--ease),opacity .2s ease;
+}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(3.25px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){transform:translateY(-3.25px) rotate(-45deg)}
+
+.mobile-drawer{
+  position:fixed;
+  inset:calc(var(--safe-top) + 73px) 0 0 0;
+  z-index:39;
+  background:var(--bg);
+  padding:28px clamp(18px,3.2vw,36px) calc(28px + var(--safe-bottom));
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-8px);
+  transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;
+}
+.mobile-drawer.open{opacity:1;visibility:visible;transform:none}
+.mobile-nav{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.mobile-nav a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 0;
+  font-size:24px;
+  font-weight:700;
+  letter-spacing:-.03em;
+  border-bottom:1px solid var(--line);
+}
+.mobile-nav a span{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.08em}
+.mobile-drawer-foot{display:flex;flex-direction:column;gap:14px;padding-top:24px}
+.mobile-drawer-foot .btn{width:100%;padding:16px 24px}
+
+/* ===== Eyebrow & Headings ===== */
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.eyebrow::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--fg);
+  flex:none;
+}
+.num{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.12em;
+  color:var(--mut);
+  font-variant-numeric:tabular-nums;
+}
+h1,h2,h3{letter-spacing:-.035em;font-weight:800;color:var(--fg)}
+
+/* ===== Hero Section ===== */
+.hero{
+  padding:clamp(44px,6.5vw,92px) 0 clamp(56px,7vw,100px);
+  display:grid;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  gap:clamp(36px,5vw,64px);
+  align-items:center;
+}
+.hero-copy .eyebrow{margin-bottom:24px}
+.hero-copy h1{
+  font-size:clamp(36px,4.9vw,64px);
+  line-height:1.04;
+  letter-spacing:-.04em;
+  text-wrap:balance;
+}
+.hero-lead{
+  margin:24px 0 34px;
+  max-width:490px;
+  font-size:clamp(16px,1.4vw,18px);
+  line-height:1.62;
+  color:var(--fg-2);
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero-niches{
+  margin-top:44px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 24px;
+  font-size:13px;
+  color:var(--mut);
+}
+.hero-niches strong{
+  color:var(--fg);
+  font-weight:600;
+  margin-right:4px;
+}
+.hero-niches span{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.hero-niches span::before{
+  content:"";
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:var(--line-strong);
+}
+
+/* Hero Overlapping Browser + Mobile Preview Stage (All 3 Projects Represented) */
+.hero-stage{
+  position:relative;
+  padding:34px 20px 34px 0;
+}
+.stage-back{
+  position:absolute;
+  top:0;
+  right:0;
+  width:76%;
+  aspect-ratio:16/10;
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  background:var(--surface);
+  overflow:hidden;
+  pointer-events:none;
+  box-shadow:0 16px 36px -28px rgba(17,17,17,.16);
+}
+.stage-back-bar{
+  height:28px;
+  padding:0 12px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:var(--mut);
+  background:var(--bg);
+}
+.stage-back-grid{
+  height:calc(100% - 28px);
+  padding:10px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  background:#F6F5F3;
+}
+.stage-peek{
+  position:relative;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid rgba(17,17,17,.08);
+}
+.stage-peek img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.stage-peek span{
+  position:absolute;
+  right:8px;
+  top:8px;
+  padding:3px 8px;
+  border-radius:999px;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.stage-peek.peek-flora{background:#FBF8F5}
+.stage-peek.peek-flora span{background:rgba(251,248,245,.92);color:#231F20}
+.stage-peek.peek-cafe{background:#0D0C0A}
+.stage-peek.peek-cafe span{background:rgba(13,12,10,.82);color:#C8A27A}
+
+.browser-window{
+  position:relative;
+  z-index:2;
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius-md);
+  background:var(--surface);
+  overflow:hidden;
+  box-shadow:0 24px 60px -38px rgba(17,17,17,.22);
+  transition:transform .45s var(--ease),border-color .3s ease,box-shadow .45s var(--ease);
+}
+.hero-stage:hover .browser-window{
+  transform:translateY(-3px);
+  border-color:#B8B8B8;
+  box-shadow:0 30px 68px -36px rgba(17,17,17,.26);
+}
+.browser-bar{
+  height:36px;
+  padding:0 14px;
+  border-bottom:1px solid var(--line);
+  background:var(--surface);
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:12px;
+}
+.dots{display:flex;gap:6px}
+.dots s{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#DCDCDC;
+}
+.browser-url{
+  justify-self:center;
+  font-size:11px;
+  font-weight:500;
+  color:var(--mut);
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:3px 12px;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.browser-badge{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--mut);
+  white-space:nowrap;
+}
+
+/* Themed Browser Accents (preserve each demo's authentic visual palette) */
+.bw-vertex{border-color:#262930}
+.bw-vertex .browser-bar{background:#121418;border-bottom-color:rgba(255,255,255,.08)}
+.bw-vertex .dots s{background:rgba(255,255,255,.22)}
+.bw-vertex .browser-url{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#D4D4D8}
+.bw-vertex .browser-badge{color:#A1A1AA}
+
+.bw-flora{border-color:#E4D7D2}
+.bw-flora .browser-bar{background:#FBF8F5;border-bottom-color:#E8DFD9}
+.bw-flora .dots s{background:#DCCAC6}
+.bw-flora .browser-url{background:#FFFFFF;border-color:#E8DFD9;color:#544C4B}
+.bw-flora .browser-badge{color:#A75E6E}
+
+.bw-cafe{border-color:#29241E}
+.bw-cafe .browser-bar{background:#141210;border-bottom-color:rgba(255,255,255,.08)}
+.bw-cafe .dots s{background:rgba(200,162,122,.32)}
+.bw-cafe .browser-url{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#D6CDC3}
+.bw-cafe .browser-badge{color:#C8A27A}
+
+/* Preview Canvas (real image + lazy scaled live fallback) */
+.preview-viewport{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/10;
+  background:#0C0E11;
+  overflow:hidden;
+}
+.preview-viewport.vp-flora{background:linear-gradient(180deg,#051320 0%,#1c2e41 55%,#56768e 100%)}
+.preview-viewport.vp-cafe{background:#0D0C0A}
+.preview-viewport img{
+  position:relative;
+  z-index:3;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center;
+  transition:transform .6s var(--ease);
+}
+.preview-viewport .live-fallback{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  overflow:hidden;
+  background:inherit;
+}
+.preview-viewport .live-fallback iframe{
+  position:absolute;
+  top:0;
+  left:0;
+  border:0;
+  transform-origin:0 0;
+  pointer-events:none;
+  background:inherit;
+}
+
+/* Overlapping Phone Frame */
+.phone-frame{
+  position:absolute;
+  right:0;
+  bottom:0;
+  z-index:4;
+  width:clamp(124px,28%,164px);
+  border-radius:22px;
+  padding:6px;
+  background:#141414;
+  border:1px solid #2C2C2C;
+  box-shadow:0 24px 48px -20px rgba(17,17,17,.45);
+  transition:transform .5s var(--ease);
+}
+.hero-stage:hover .phone-frame,
+.proj-stage-vertex:hover .phone-frame{transform:translateY(-6px)}
+.phone-notch{
+  position:absolute;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  width:38px;
+  height:8px;
+  border-radius:999px;
+  background:#141414;
+  z-index:5;
+}
+.phone-screen{
+  position:relative;
+  width:100%;
+  aspect-ratio:9/18;
+  border-radius:16px;
+  overflow:hidden;
+  background:#0C0E11;
+}
+.phone-screen img{
+  position:relative;
+  z-index:3;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center;
+}
+.phone-screen .live-fallback{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  overflow:hidden;
+  background:#0C0E11;
+}
+.phone-screen .live-fallback iframe{
+  position:absolute;
+  top:0;
+  left:0;
+  border:0;
+  transform-origin:0 0;
+  pointer-events:none;
+}
+
+.stage-caption{
+  margin-top:16px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  padding-right:clamp(136px,30%,178px);
+  font-size:12px;
+  color:var(--mut);
+}
+.stage-jump{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-weight:600;
+  color:var(--fg-2);
+  transition:color .2s ease;
+}
+.stage-jump:hover{color:var(--fg)}
+.stage-jump i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  flex:none;
+}
+
+/* ===== Sections Common ===== */
+section{
+  padding:clamp(68px,8vw,116px) 0;
+  border-top:1px solid var(--line);
+}
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:24px;
+  margin-bottom:clamp(40px,5vw,60px);
+  flex-wrap:wrap;
+}
+.sec-head-left{display:flex;flex-direction:column;gap:14px}
+.sec-head h2{
+  font-size:clamp(30px,4.2vw,52px);
+  line-height:1.06;
+  letter-spacing:-.04em;
+}
+.sec-meta{
+  font-size:13px;
+  font-weight:500;
+  color:var(--mut);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ===== Projects Section ===== */
+.projects-stack{display:flex;flex-direction:column;gap:0}
+
+/* Featured Flagship Project (01 — VERTEX MOTORS) */
+.proj-featured{
+  padding:clamp(36px,4.5vw,58px) 0;
+  border-top:1px solid var(--line);
+}
+.proj-top-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px 20px;
+  margin-bottom:26px;
+}
+.proj-id-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:-.005em;
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--fg);
+}
+.pill.demo::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--fg);
+}
+
+.proj-featured-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);
+  gap:clamp(28px,4vw,54px);
+  align-items:start;
+}
+.proj-stage-vertex{
+  position:relative;
+  padding:0 22px 28px 0;
+}
+.proj-stage-vertex .phone-frame{
+  width:clamp(124px,23%,162px);
+}
+.proj-media-link{display:block}
+.proj-media-link:hover .browser-window{
+  transform:translateY(-4px);
+  box-shadow:0 28px 64px -36px rgba(17,17,17,.28);
+}
+.proj-media-link:hover .preview-viewport img{transform:scale(1.015)}
+
+.proj-body{display:flex;flex-direction:column;gap:16px}
+.proj-title{
+  font-size:clamp(28px,3vw,40px);
+  line-height:1.08;
+  letter-spacing:-.035em;
+}
+.proj-cat{
+  font-size:13px;
+  font-weight:600;
+  color:var(--mut);
+  letter-spacing:.02em;
+}
+.proj-desc{
+  font-size:15.5px;
+  line-height:1.65;
+  color:var(--fg-2);
+}
+.proj-note{
+  font-size:13px;
+  color:var(--mut);
+  padding-left:12px;
+  border-left:2px solid var(--line-strong);
+}
+
+.feat-label{
+  margin-top:4px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.feat-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.feat-list li{
+  position:relative;
+  padding-left:16px;
+  font-size:14px;
+  line-height:1.5;
+  color:var(--fg-2);
+}
+.feat-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:9px;
+  width:5px;
+  height:1px;
+  background:var(--fg);
+}
+.proj-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px 18px;
+  margin-top:8px;
+}
+.text-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--fg);
+  border-bottom:1px solid var(--line-strong);
+  padding-bottom:2px;
+  transition:border-color .2s ease;
+}
+.text-link:hover{border-color:var(--fg)}
+
+/* Alternating Projects (02 — FLORA, 03 — Мануфактура Кофе) */
+.proj-row{
+  padding:clamp(40px,5vw,64px) 0;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(28px,4vw,54px);
+  align-items:start;
+}
+.proj-row.media-left{
+  grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);
+}
+.proj-row.media-left .proj-media{order:-1}
+
+.proj-media{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+/* Secondary Fragment Preview Card (FLORA Catalog / Cafe Menu) */
+.sub-preview{
+  display:block;
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  border:1px solid var(--line);
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s ease;
+}
+.sub-preview:hover{
+  transform:translateY(-3px);
+  box-shadow:0 22px 48px -32px rgba(17,17,17,.24);
+}
+.sub-bar{
+  height:32px;
+  padding:0 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.sub-viewport{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+}
+.sub-viewport.has-shot{aspect-ratio:4/3}
+.sub-viewport img.sub-shot{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center;
+  transition:transform .6s var(--ease);
+}
+.sub-preview:hover .sub-viewport img.sub-shot{transform:scale(1.015)}
+.sub-viewport.has-shot .sub-gallery{display:none}
+
+/* Real-photo inner gallery (shown before manual fragment screenshot is added) */
+.sub-gallery{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  padding:14px;
+}
+.sg-card{
+  border-radius:12px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.sg-photo{
+  width:100%;
+  overflow:hidden;
+}
+.sg-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .55s var(--ease);
+}
+.sub-preview:hover .sg-photo img{transform:scale(1.04)}
+.sg-info{
+  padding:9px 10px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.sg-name{
+  font-size:12px;
+  font-weight:700;
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.sg-price{
+  font-size:11px;
+  font-weight:500;
+  opacity:.78;
+}
+
+/* FLORA Original Tender Floral Palette */
+.sub-flora{
+  background:#FBF8F5;
+  border-color:#E4D7D2;
+}
+.sub-flora .sub-bar{
+  background:#F4EDE7;
+  border-bottom:1px solid #E8DFD9;
+  color:#7D7371;
+}
+.sub-flora .sub-bar strong{color:#A75E6E;font-weight:700}
+.sub-flora .sg-card{
+  background:#FFFFFF;
+  border:1px solid #E8DFD9;
+}
+.sub-flora .sg-photo{aspect-ratio:4/5;background:#F4EDE7}
+.sub-flora .sg-name{color:#231F20}
+.sub-flora .sg-price{color:#A75E6E}
+
+/* Мануфактура Кофе Original Dark Specialty Palette */
+.sub-cafe{
+  background:#0D0C0A;
+  border-color:#29241E;
+}
+.sub-cafe .sub-bar{
+  background:#141210;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  color:#A79E94;
+}
+.sub-cafe .sub-bar strong{color:#C8A27A;font-weight:700}
+.sub-cafe .sg-card{
+  background:#161412;
+  border:1px solid rgba(255,255,255,.09);
+}
+.sub-cafe .sg-card.is-matcha{
+  background:#131B14;
+  border-color:rgba(150,180,132,.36);
+}
+.sub-cafe .sg-photo{aspect-ratio:1/1;background:#1C1916}
+.sub-cafe .sg-name{color:#F2ECE4}
+.sub-cafe .sg-price{color:#C8A27A}
+.sub-cafe .sg-card.is-matcha .sg-price{color:#96B484}
+
+/* ===== Services Section ===== */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--line);
+}
+.service-item{
+  position:relative;
+  padding:34px 32px 16px 0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:background .25s ease;
+}
+.service-item + .service-item{
+  padding-left:32px;
+  border-left:1px solid var(--line);
+}
+.service-item::before{
+  content:"";
+  position:absolute;
+  top:-1px;
+  left:0;
+  width:0;
+  height:2px;
+  background:var(--fg);
+  transition:width .4s var(--ease);
+}
+.service-item:hover::before{width:56px}
+.service-item h3{font-size:22px;line-height:1.2;margin-top:8px}
+.service-item p{font-size:15px;color:var(--fg-2);line-height:1.6}
+
+/* ===== Process Section ===== */
+.steps-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid var(--line);
+}
+.step-item{
+  position:relative;
+  padding:32px 26px 12px 0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.step-item + .step-item{
+  padding-left:26px;
+  border-left:1px solid var(--line);
+}
+.step-item::before{
+  content:"";
+  position:absolute;
+  top:-1px;
+  left:0;
+  width:0;
+  height:2px;
+  background:var(--fg);
+  transition:width .4s var(--ease);
+}
+.step-item:hover::before{width:44px}
+.step-item .num{font-size:13px;color:var(--fg)}
+.step-item h3{font-size:20px;line-height:1.25;margin-top:6px}
+.step-item p{font-size:14.5px;color:var(--fg-2);line-height:1.6}
+
+/* ===== Final CTA Section ===== */
+.cta-section{
+  padding:clamp(24px,4vw,48px) 0 clamp(68px,8vw,108px);
+  border-top:0;
+}
+.final-card{
+  background:var(--inv-bg);
+  color:var(--inv-fg);
+  border-radius:var(--radius-lg);
+  padding:clamp(48px,7vw,92px) clamp(24px,5vw,64px);
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:32px;
+  align-items:end;
+}
+.final-card .eyebrow{color:#A3A3A3;margin-bottom:20px}
+.final-card .eyebrow::before{background:#FAFAFA}
+.final-card h2{
+  color:var(--inv-fg);
+  font-size:clamp(30px,4.3vw,52px);
+  line-height:1.06;
+  letter-spacing:-.04em;
+  text-wrap:balance;
+}
+.final-card p{
+  margin-top:18px;
+  max-width:440px;
+  color:#B8B8B8;
+  font-size:17px;
+  line-height:1.6;
+}
+.final-actions{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:14px;
+}
+.final-card .btn.inv{
+  background:var(--inv-fg);
+  color:var(--inv-bg);
+  border-color:var(--inv-fg);
+  padding:16px 28px;
+  font-size:15px;
+}
+.final-card .btn.inv:hover{
+  background:#E5E5E5;
+  border-color:#E5E5E5;
+  transform:translateY(-2px);
+}
+.final-email{
+  font-size:14px;
+  color:#B8B8B8;
+  border-bottom:1px solid rgba(255,255,255,.26);
+  padding-bottom:2px;
+  transition:color .2s ease,border-color .2s ease;
+}
+.final-email:hover{color:#FAFAFA;border-color:#FAFAFA}
+.final-email[hidden]{display:none}
+
+/* ===== Footer ===== */
+.site-footer{
+  border-top:1px solid var(--line);
+  padding:36px 0;
+  font-size:14px;
+  color:var(--mut);
+}
+.ft{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px 28px;
+  flex-wrap:wrap;
+}
+.ft-nav{display:flex;gap:24px;flex-wrap:wrap}
+.ft-nav a:hover,.ft-contacts a:hover{color:var(--fg)}
+.ft-contacts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
+/* ===== Scroll Reveal ===== */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv.on{opacity:1;transform:none}
+
+/* ===== Responsive ===== */
+@media (max-width:1024px){
+  .hero{grid-template-columns:1fr;gap:44px}
+  .hero-stage{max-width:680px;width:100%;margin:0 auto}
+  .proj-featured-grid{grid-template-columns:1fr;gap:28px}
+  .proj-row,.proj-row.media-left{grid-template-columns:1fr;gap:28px}
+  .proj-row.media-left .proj-media{order:0}
+  .proj-row .proj-media{order:-1}
+  .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step-item:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .step-item:nth-child(4){border-top:1px solid var(--line)}
+  .final-card{grid-template-columns:1fr;align-items:start}
+  .final-actions{align-items:flex-start}
+}
+
+@media (max-width:860px){
+  .nav-desktop,.header-cta{display:none}
+  .burger{display:inline-flex}
+  .services-grid{grid-template-columns:1fr}
+  .service-item{padding:28px 0}
+  .service-item + .service-item{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+}
+
+@media (max-width:640px){
+  .bar{height:64px}
+  .mobile-drawer{inset:calc(var(--safe-top) + 65px) 0 0 0}
+  .hero{padding:34px 0 56px}
+  .hero-cta .btn{flex:1 1 auto}
+  .hero-stage{padding:22px 8px 24px 0}
+  .proj-stage-vertex{padding:0 8px 22px 0}
+  .phone-frame,.proj-stage-vertex .phone-frame{width:30%;min-width:102px;border-radius:16px;padding:4px}
+  .phone-screen{border-radius:12px}
+  .phone-notch{width:28px;height:6px;top:7px}
+  .stage-caption{padding-right:0;margin-top:26px}
+  .browser-badge{display:none}
+  .sub-gallery{gap:8px;padding:10px}
+  .sg-info{padding:7px 7px 8px}
+  .sg-name{font-size:11px}
+  .sg-price{font-size:10px}
+  .steps-grid{grid-template-columns:1fr}
+  .step-item{padding:24px 0}
+  .step-item + .step-item{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .final-card .btn.inv{width:100%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Илья Гончаров — на главную">
+      <i>ИГ</i>
+      <span>Илья Гончаров</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Основная навигация">
+      <a href="#top">Главная</a>
+      <a href="#works">Работы</a>
+      <a href="#services">Услуги</a>
+      <a href="#process">Этапы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn dark sm header-cta" href="#contact">Обсудить проект</a>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <nav class="mobile-nav" aria-label="Мобильная навигация">
+    <a href="#top">Главная <span>00</span></a>
+    <a href="#works">Работы <span>01</span></a>
+    <a href="#services">Услуги <span>02</span></a>
+    <a href="#process">Этапы работы <span>03</span></a>
+    <a href="#contact">Контакты <span>04</span></a>
+  </nav>
+  <div class="mobile-drawer-foot">
+    <a class="btn dark" href="#contact">Обсудить проект</a>
+    <a class="btn light" id="tgMobile" href="#">Написать в Telegram</a>
+  </div>
+</div>
+
+<main id="top">
+  <!-- ===== HERO ===== -->
+  <div class="wrap hero">
+    <div class="hero-copy rv">
+      <div class="eyebrow">Веб-разработка для локального бизнеса</div>
+      <h1>Создаю сайты, которые помогают бизнесу находить клиентов</h1>
+      <p class="hero-lead">Разрабатываю современные сайты для локального бизнеса. Продуманный дизайн, адаптация под смартфоны и удобная связь с клиентами.</p>
+      <div class="hero-cta">
+        <a class="btn dark" href="#works">
+          Посмотреть работы
+          <svg class="arrow-r" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a class="btn light" href="#contact">Обсудить проект</a>
+      </div>
+      <div class="hero-niches" aria-label="Основные направления">
+        <strong>Ниши:</strong>
+        <span>Автосервисы и СТО</span>
+        <span>Цветочные студии</span>
+        <span>Кофейни</span>
+      </div>
+    </div>
+
+    <div class="hero-stage rv" aria-label="Композиция превью трёх демонстрационных проектов">
+      <div class="stage-back" aria-hidden="true">
+        <div class="stage-back-bar">
+          <span>FLORA · МАНУФАКТУРА КОФЕ</span>
+          <span>03 ДЕМО</span>
+        </div>
+        <div class="stage-back-grid">
+          <div class="stage-peek peek-flora">
+            <img src="public/images/assets/flora-1.webp" alt="" width="420" height="525">
+            <span>FLORA</span>
+          </div>
+          <div class="stage-peek peek-cafe">
+            <img src="public/images/assets/cafe-interior.webp" alt="" width="640" height="426">
+            <span>Кофе</span>
+          </div>
+        </div>
+      </div>
+
+      <a class="browser-window bw-vertex" id="heroPreviewLink" href="#vertex-motors" style="display:block">
+        <div class="browser-bar">
+          <div class="dots" aria-hidden="true"><s></s><s></s><s></s></div>
+          <div class="browser-url">zzakaw3.github.io/vertex-motors</div>
+          <span class="browser-badge">Демо</span>
+        </div>
+        <div class="preview-viewport" data-live-url="https://zzakaw3.github.io/vertex-motors/" data-base-width="1440" data-live-eager="1">
+          <img
+            src="public/images/vertex-motors-desktop.webp"
+            alt="Превью десктопной версии сайта VERTEX MOTORS"
+            width="1440"
+            height="900"
+            fetchpriority="high"
+            decoding="async"
+            data-preview-img="vertexDesktop">
+          <div class="live-fallback" aria-hidden="true"></div>
+        </div>
+      </a>
+
+      <div class="phone-frame" aria-hidden="true">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" data-live-url="https://zzakaw3.github.io/vertex-motors/" data-base-width="390" data-live-eager="1">
+          <img
+            src="public/images/vertex-motors-mobile.webp"
+            alt=""
+            width="390"
+            height="780"
+            decoding="async"
+            data-preview-img="vertexMobile">
+          <div class="live-fallback"></div>
+        </div>
+      </div>
+
+      <div class="stage-caption" aria-label="Быстрый переход к проектам">
+        <a class="stage-jump" href="#vertex-motors"><i style="background:#111111"></i>01 VERTEX</a>
+        <a class="stage-jump" href="#flora"><i style="background:#C57B8B"></i>02 FLORA</a>
+        <a class="stage-jump" href="#cafe"><i style="background:#8FA87F"></i>03 Кофейня</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-head-left">
+          <div class="eyebrow">Портфолио</div>
+          <h2>Избранные проекты</h2>
+        </div>
+        <span class="sec-meta">03 готовых демонстрационных проекта</span>
+      </div>
+
+      <div class="projects-stack">
+        <!-- PROJECT 01: VERTEX MOTORS (Flagship) -->
+        <article class="proj-featured rv" id="vertex-motors">
+          <div class="proj-top-meta">
+            <div class="proj-id-group">
+              <span class="num">01</span>
+              <span class="proj-cat">Автосервис / СТО</span>
+            </div>
+            <span class="pill demo">Демонстрационный проект</span>
+          </div>
+
+          <div class="proj-featured-grid">
+            <div class="proj-stage-vertex">
+              <a class="proj-media-link" id="p1Media" href="https://zzakaw3.github.io/vertex-motors/" target="_blank" rel="noopener noreferrer" aria-label="Открыть демонстрационный сайт VERTEX MOTORS">
+                <div class="browser-window bw-vertex">
+                  <div class="browser-bar">
+                    <div class="dots" aria-hidden="true"><s></s><s></s><s></s></div>
+                    <div class="browser-url">zzakaw3.github.io/vertex-motors</div>
+                    <span class="browser-badge">Live ↗</span>
+                  </div>
+                  <div class="preview-viewport" data-live-url="https://zzakaw3.github.io/vertex-motors/" data-base-width="1440">
+                    <img
+                      src="public/images/vertex-motors-desktop.webp"
+                      alt="Первый экран сайта автосервиса VERTEX MOTORS на компьютере"
+                      width="1440"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                      data-preview-img="vertexDesktop">
+                    <div class="live-fallback" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </a>
+
+              <div class="phone-frame" aria-hidden="true">
+                <div class="phone-notch"></div>
+                <div class="phone-screen" data-live-url="https://zzakaw3.github.io/vertex-motors/" data-base-width="390">
+                  <img
+                    src="public/images/vertex-motors-mobile.webp"
+                    alt=""
+                    width="390"
+                    height="780"
+                    loading="lazy"
+                    decoding="async"
+                    data-preview-img="vertexMobile">
+                  <div class="live-fallback"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="proj-body">
+              <h3 class="proj-title">VERTEX MOTORS</h3>
+              <p class="proj-desc">Современный сайт автосервиса с интерактивной диагностикой автомобиля, калькулятором шиномонтажа и удобной онлайн-записью.</p>
+              <p class="proj-note">Демонстрационный проект для портфолио — создан как пример коммерческого решения для СТО, не является заказом реального клиента.</p>
+
+              <div class="feat-label">Особенности проекта</div>
+              <ul class="feat-list">
+                <li>Каталог услуг с раскрытием состава работ и сроков</li>
+                <li>Интерактивная схема диагностики автомобиля</li>
+                <li>Калькулятор шиномонтажа с расчётом стоимости</li>
+                <li>Форма онлайн-записи с проверкой полей</li>
+                <li>Быстрая связь с автосервисом на компьютере и смартфоне</li>
+              </ul>
+
+              <div class="proj-actions">
+                <a class="btn dark" id="p1" href="https://zzakaw3.github.io/vertex-motors/" target="_blank" rel="noopener noreferrer">
+                  Открыть сайт
+                  <svg class="arrow-ur" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+                </a>
+                <a class="text-link" href="#contact">Обсудить сайт для СТО →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 02: FLORA (Text Left, Visual Showcase Right) -->
+        <article class="proj-row rv" id="flora">
+          <div class="proj-body">
+            <div class="proj-id-group">
+              <span class="num">02</span>
+              <span class="proj-cat">Цветочная студия</span>
+              <span class="pill demo">Демонстрационный проект</span>
+            </div>
+            <h3 class="proj-title">FLORA</h3>
+            <p class="proj-desc">Элегантный сайт цветочной студии с каталогом авторских букетов, сезонными коллекциями и удобным оформлением заказа.</p>
+            <p class="proj-note">Демонстрационный проект — не является заказом реального клиента, цены и контакты указаны для примера.</p>
+
+            <div class="feat-label">Особенности проекта</div>
+            <ul class="feat-list">
+              <li>Анимация раскрывающегося цветка на первом экране</li>
+              <li>Каталог букетов с выбором размеров S / M / L</li>
+              <li>Хиты сезона, фильтры категорий и избранное</li>
+              <li>Раздел доставки, оплаты и гарантии свежести</li>
+              <li>Индивидуальный заказ с переходом в мессенджер</li>
+            </ul>
+
+            <div class="proj-actions">
+              <a class="btn dark" id="p2" href="https://zzakaw3.github.io/flora/" target="_blank" rel="noopener noreferrer">
+                Открыть сайт
+                <svg class="arrow-ur" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+              </a>
+              <a class="text-link" href="#contact">Обсудить сайт для студии →</a>
+            </div>
+          </div>
+
+          <div class="proj-media">
+            <a class="proj-media-link" id="p2Media" href="https://zzakaw3.github.io/flora/" target="_blank" rel="noopener noreferrer" aria-label="Открыть демонстрационный сайт FLORA">
+              <div class="browser-window bw-flora">
+                <div class="browser-bar">
+                  <div class="dots" aria-hidden="true"><s></s><s></s><s></s></div>
+                  <div class="browser-url">zzakaw3.github.io/flora</div>
+                  <span class="browser-badge">Live ↗</span>
+                </div>
+                <div class="preview-viewport vp-flora" data-live-url="https://zzakaw3.github.io/flora/" data-base-width="1440">
+                  <img
+                    src="public/images/flora-desktop.webp"
+                    alt="Первый экран сайта цветочной студии FLORA"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    data-preview-img="floraDesktop">
+                  <div class="live-fallback" aria-hidden="true"></div>
+                </div>
+              </div>
+            </a>
+
+            <a class="sub-preview sub-flora" id="p2Sub" href="https://zzakaw3.github.io/flora/#catalog" target="_blank" rel="noopener noreferrer" aria-label="Открыть каталог букетов FLORA">
+              <div class="sub-bar">
+                <span>Каталог букетов · <strong>FLORA</strong></span>
+                <span>Сезонная коллекция</span>
+              </div>
+              <div class="sub-viewport has-shot">
+                <img
+                  class="sub-shot"
+                  src="public/images/flora-catalog.webp"
+                  alt="Фрагмент каталога букетов сайта FLORA"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  data-optional-img="floraCatalog">
+                <div class="sub-gallery" aria-hidden="true">
+                  <div class="sg-card">
+                    <div class="sg-photo"><img src="public/images/assets/flora-1.webp" alt="" width="420" height="525" loading="lazy"></div>
+                    <div class="sg-info">
+                      <span class="sg-name">Пудровая нежность</span>
+                      <span class="sg-price">от 5 900 ₽</span>
+                    </div>
+                  </div>
+                  <div class="sg-card">
+                    <div class="sg-photo"><img src="public/images/assets/flora-2.webp" alt="" width="420" height="525" loading="lazy"></div>
+                    <div class="sg-info">
+                      <span class="sg-name">Белое утро</span>
+                      <span class="sg-price">от 4 800 ₽</span>
+                    </div>
+                  </div>
+                  <div class="sg-card">
+                    <div class="sg-photo"><img src="public/images/assets/flora-3.webp" alt="" width="420" height="525" loading="lazy"></div>
+                    <div class="sg-info">
+                      <span class="sg-name">Элегантность</span>
+                      <span class="sg-price">от 6 200 ₽</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 03: Мануфактура Кофе (Visual Showcase Left, Text Right) -->
+        <article class="proj-row media-left rv" id="cafe">
+          <div class="proj-body">
+            <div class="proj-id-group">
+              <span class="num">03</span>
+              <span class="proj-cat">Кофейня</span>
+              <span class="pill demo">Демонстрационный проект</span>
+            </div>
+            <h3 class="proj-title">Мануфактура Кофе</h3>
+            <p class="proj-desc">Атмосферный сайт specialty coffee с авторскими напитками, меню и возможностью бронирования столика.</p>
+            <p class="proj-note">Демонстрационный проект — не является заказом реального клиента, меню и контакты указаны для примера.</p>
+
+            <div class="feat-label">Особенности проекта</div>
+            <ul class="feat-list">
+              <li>Меню из шести напитков с фильтрацией по категориям</li>
+              <li>Фирменная матча с визуальным выделением позиций</li>
+              <li>Продуктовые фотографии напитков в едином стиле</li>
+              <li>Атмосферные фотографии интерьера и приготовления матча</li>
+              <li>Форма бронирования столика с переходом в WhatsApp и Telegram</li>
+            </ul>
+
+            <div class="proj-actions">
+              <a class="btn dark" id="p3" href="https://zzakaw3.github.io/cafe/" target="_blank" rel="noopener noreferrer">
+                Открыть сайт
+                <svg class="arrow-ur" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+              </a>
+              <a class="text-link" href="#contact">Обсудить сайт для кофейни →</a>
+            </div>
+          </div>
+
+          <div class="proj-media">
+            <a class="proj-media-link" id="p3Media" href="https://zzakaw3.github.io/cafe/" target="_blank" rel="noopener noreferrer" aria-label="Открыть демонстрационный сайт Мануфактура Кофе">
+              <div class="browser-window bw-cafe">
+                <div class="browser-bar">
+                  <div class="dots" aria-hidden="true"><s></s><s></s><s></s></div>
+                  <div class="browser-url">zzakaw3.github.io/cafe</div>
+                  <span class="browser-badge">Live ↗</span>
+                </div>
+                <div class="preview-viewport vp-cafe" data-live-url="https://zzakaw3.github.io/cafe/" data-base-width="1440">
+                  <img
+                    src="public/images/cafe-desktop.webp"
+                    alt="Первый экран сайта кофейни Мануфактура Кофе"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    data-preview-img="cafeDesktop">
+                  <div class="live-fallback" aria-hidden="true"></div>
+                </div>
+              </div>
+            </a>
+
+            <a class="sub-preview sub-cafe" id="p3Sub" href="https://zzakaw3.github.io/cafe/#menu" target="_blank" rel="noopener noreferrer" aria-label="Открыть меню напитков Мануфактура Кофе">
+              <div class="sub-bar">
+                <span>Меню напитков · <strong>Мануфактура Кофе</strong></span>
+                <span>Signature Matcha &amp; Cold</span>
+              </div>
+              <div class="sub-viewport has-shot">
+                <img
+                  class="sub-shot"
+                  src="public/images/cafe-menu.webp"
+                  alt="Фрагмент меню напитков сайта Мануфактура Кофе"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  data-optional-img="cafeMenu">
+                <div class="sub-gallery" aria-hidden="true">
+                  <div class="sg-card is-matcha">
+                    <div class="sg-photo"><img src="public/images/assets/cafe-1.webp" alt="" width="420" height="420" loading="lazy"></div>
+                    <div class="sg-info">
+                      <span class="sg-name">Iced Matcha Latte</span>
+                      <span class="sg-price">390 ₽</span>
+                    </div>
+                  </div>
+                  <div class="sg-card is-matcha">
+                    <div class="sg-photo"><img src="public/images/assets/cafe-2.webp" alt="" width="420" height="420" loading="lazy"></div>
+                    <div class="sg-info">
+                      <span class="sg-name">Strawberry Matcha</span>
+                      <span class="sg-price">410 ₽</span>
+                    </div>
+                  </div>
+                  <div class="sg-card">
+                    <div class="sg-photo"><img src="public/images/assets/cafe-3.webp" alt="" width="420" height="420" loading="lazy"></div>
+                    <div class="sg-info">
+                      <span class="sg-name">Espresso Tonic</span>
+                      <span class="sg-price">360 ₽</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-head-left">
+          <div class="eyebrow">Услуги</div>
+          <h2>Что я предлагаю</h2>
+        </div>
+        <span class="sec-meta">03 направления</span>
+      </div>
+
+      <div class="services-grid rv">
+        <div class="service-item">
+          <span class="num">01</span>
+          <h3>Сайты для бизнеса</h3>
+          <p>Современные сайты-визитки и лендинги, которые презентуют компанию и её услуги.</p>
+        </div>
+        <div class="service-item">
+          <span class="num">02</span>
+          <h3>Каталоги и меню</h3>
+          <p>Удобное представление товаров, услуг, букетов и меню с телефона.</p>
+        </div>
+        <div class="service-item">
+          <span class="num">03</span>
+          <h3>Интеграции и заявки</h3>
+          <p>Формы обратной связи, кнопки мессенджеров и удобная передача заявок.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-head-left">
+          <div class="eyebrow">Этапы</div>
+          <h2>Как проходит работа</h2>
+        </div>
+        <span class="sec-meta">04 этапа</span>
+      </div>
+
+      <div class="steps-grid rv">
+        <div class="step-item">
+          <span class="num">01</span>
+          <h3>Знакомство</h3>
+          <p>Обсуждаем задачи и особенности бизнеса.</p>
+        </div>
+        <div class="step-item">
+          <span class="num">02</span>
+          <h3>Концепция</h3>
+          <p>Определяем структуру и визуальный стиль сайта.</p>
+        </div>
+        <div class="step-item">
+          <span class="num">03</span>
+          <h3>Разработка</h3>
+          <p>Создаю сайт и адаптирую его под мобильные устройства.</p>
+        </div>
+        <div class="step-item">
+          <span class="num">04</span>
+          <h3>Запуск</h3>
+          <p>Проверяем результат и публикуем готовый сайт.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="cta-section" id="contact">
+    <div class="wrap">
+      <div class="final-card rv">
+        <div>
+          <div class="eyebrow">Связаться</div>
+          <h2>Есть идея для сайта? Давайте обсудим</h2>
+          <p>Расскажите о своём бизнесе — я предложу подходящее решение.</p>
+        </div>
+        <div class="final-actions">
+          <a class="btn inv" id="tg" href="#">
+            Написать в Telegram
+            <svg class="arrow-ur" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+          </a>
+          <a class="final-email" id="mailCta" href="#" hidden></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap ft">
+    <a class="logo" href="#top"><i>ИГ</i><span>Илья Гончаров</span></a>
+    <nav class="ft-nav" aria-label="Навигация в подвале">
+      <a href="#top">Главная</a>
+      <a href="#works">Работы</a>
+      <a href="#services">Услуги</a>
+      <a href="#process">Этапы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="ft-contacts">
+      <a id="tgFooter" href="#">Telegram</a>
+      <span id="mailFooter"></span>
+    </div>
+    <div>© <span id="yr"></span> Илья Гончаров</div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   НАСТРОЙКИ ПОРТФОЛИО — замените контакты и пути к скриншотам здесь
+   ===================================================================== */
+const CONFIG = {
+  telegram: "https://t.me/ZzAkkaw", // замените на свой Telegram
+  email: "",                              // например: "hello@example.com" (если пусто — скрыто)
+  projects: {
+    p1: "https://zzakaw3.github.io/vertex-motors/",
+    p2: "https://zzakaw3.github.io/flora/",
+    p3: "https://zzakaw3.github.io/cafe/"
+  },
+  images: {
+    vertexDesktop: "public/images/vertex-motors-desktop.webp",
+    vertexMobile:  "public/images/vertex-motors-mobile.webp",
+    floraDesktop:  "public/images/flora-desktop.webp",
+    floraCatalog:  "public/images/flora-catalog.webp",
+    cafeDesktop:   "public/images/cafe-desktop.webp",
+    cafeMenu:      "public/images/cafe-menu.webp"
+  }
+};
+
+/* ----- Применение ссылок и контактов ----- */
+const bindLink = (id, url, hashSuffix = "") => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (url && url !== "#") {
+    el.href = url + hashSuffix;
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+  } else {
+    el.href = "#contact";
+  }
+};
+
+bindLink("tg", CONFIG.telegram);
+bindLink("tgMobile", CONFIG.telegram);
+bindLink("tgFooter", CONFIG.telegram);
+
+bindLink("p1", CONFIG.projects.p1);
+bindLink("p1Media", CONFIG.projects.p1);
+bindLink("p2", CONFIG.projects.p2);
+bindLink("p2Media", CONFIG.projects.p2);
+bindLink("p2Sub", CONFIG.projects.p2, "#catalog");
+bindLink("p3", CONFIG.projects.p3);
+bindLink("p3Media", CONFIG.projects.p3);
+bindLink("p3Sub", CONFIG.projects.p3, "#menu");
+
+if (CONFIG.email && CONFIG.email.trim()) {
+  const mail = CONFIG.email.trim();
+  const mailCta = document.getElementById("mailCta");
+  const mailFooter = document.getElementById("mailFooter");
+  if (mailCta) {
+    mailCta.href = "mailto:" + mail;
+    mailCta.textContent = mail;
+    mailCta.hidden = false;
+  }
+  if (mailFooter) {
+    mailFooter.innerHTML = '· <a href="mailto:' + mail + '">' + mail + '</a>';
+  }
+}
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* ----- Масштабируемый отложенный live-фолбэк, пока скриншоты не добавлены ----- */
+const mountLiveFallback = (container) => {
+  const url = container.dataset.liveUrl;
+  const baseW = Number(container.dataset.baseWidth) || 1440;
+  const fallback = container.querySelector(".live-fallback");
+  if (!url || !fallback || fallback.dataset.mounted) return;
+  fallback.dataset.mounted = "1";
+
+  const iframe = document.createElement("iframe");
+  iframe.src = url;
+  iframe.title = "Предпросмотр опубликованного сайта";
+  iframe.loading = "lazy";
+  iframe.tabIndex = -1;
+  iframe.setAttribute("aria-hidden", "true");
+  fallback.appendChild(iframe);
+
+  const resize = () => {
+    const rect = container.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const scale = rect.width / baseW;
+    iframe.style.width = baseW + "px";
+    iframe.style.height = Math.ceil(rect.height / scale) + "px";
+    iframe.style.transform = "scale(" + scale + ")";
+  };
+
+  resize();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(resize).observe(container);
+  } else {
+    window.addEventListener("resize", resize);
+  }
+};
+
+const lazyLiveObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            mountLiveFallback(entry.target);
+            lazyLiveObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "240px 0px" }
+    )
+  : null;
+
+const scheduleLiveFallback = (container) => {
+  if (!container) return;
+  if (container.dataset.liveEager === "1" || !lazyLiveObserver) {
+    mountLiveFallback(container);
+  } else {
+    lazyLiveObserver.observe(container);
+  }
+};
+
+/* ----- Подгрузка основных скриншотов (desktop + mobile) ----- */
+document.querySelectorAll("[data-preview-img]").forEach((img) => {
+  const key = img.dataset.previewImg;
+  const container = img.closest("[data-live-url]");
+  const src = CONFIG.images[key];
+  const onFail = () => {
+    img.remove();
+    scheduleLiveFallback(container);
+  };
+  img.addEventListener("error", onFail, { once: true });
+  if (!src) {
+    onFail();
+    return;
+  }
+  if (img.getAttribute("src") !== src) {
+    img.src = src;
+  }
+  if (img.complete && img.naturalWidth === 0) {
+    onFail();
+  }
+});
+
+/* ----- Подгрузка дополнительных скриншотов фрагментов (FLORA catalog, Cafe menu) ----- */
+document.querySelectorAll("[data-optional-img]").forEach((img) => {
+  const key = img.dataset.optionalImg;
+  const viewport = img.closest(".sub-viewport");
+  const src = CONFIG.images[key];
+  const onFail = () => {
+    img.remove();
+    if (viewport) viewport.classList.remove("has-shot");
+  };
+  img.addEventListener("error", onFail, { once: true });
+  if (!src) {
+    onFail();
+    return;
+  }
+  if (img.getAttribute("src") !== src) {
+    img.src = src;
+  }
+  if (img.complete && img.naturalWidth === 0) {
+    onFail();
+  }
+});
+
+/* ----- Мобильное меню ----- */
+const burger = document.getElementById("burger");
+const drawer = document.getElementById("mobileDrawer");
+
+const setMenu = (open) => {
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+  drawer.classList.toggle("open", open);
+  drawer.setAttribute("aria-hidden", String(!open));
+  document.body.classList.toggle("menu-open", open);
+};
+
+burger.addEventListener("click", () => {
+  setMenu(burger.getAttribute("aria-expanded") !== "true");
+});
+
+drawer.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setMenu(false));
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && drawer.classList.contains("open")) {
+    setMenu(false);
+    burger.focus();
+  }
+});
+
+/* ----- Анимация появления при прокрутке ----- */
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("on");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+}
+</script>
+</body>
+</html>
