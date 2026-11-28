@@ -7,6 +7,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111111'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FAFAFA' font-family='system-ui,sans-serif' font-weight='800' font-size='13'%3E%D0%98%D0%93%3C/text%3E%3C/svg%3E">
 <title>Илья Гончаров — создание сайтов для локального бизнеса</title>
 <meta name="description" content="Разрабатываю современные сайты для локального бизнеса: автосервисы и СТО, цветочные студии, кофейни. Три готовых демонстрационных проекта, адаптация под смартфоны и удобная связь с клиентами.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Илья Гончаров — создание сайтов для локального бизнеса">
+<meta property="og:description" content="Разрабатываю современные сайты для локального бизнеса: автосервисы и СТО, цветочные студии, кофейни. Три готовых демонстрационных проекта, адаптация под смартфоны и удобная связь с клиентами.">
+<meta property="og:url" content="https://zzakaw3.github.io/portfolio/">
+<meta property="og:image" content="https://zzakaw3.github.io/portfolio/public/images/vertex-motors-desktop.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -453,10 +459,8 @@ h1,h2,h3{letter-spacing:-.035em;font-weight:800;color:var(--fg)}
   height:100%;
   object-fit:cover;
   object-position:top center;
-  opacity:0;
-  transition:transform .6s var(--ease),opacity .3s ease;
+  transition:transform .6s var(--ease);
 }
-.preview-viewport img.loaded{opacity:1}
 .preview-viewport .live-fallback{
   position:absolute;
   inset:0;
@@ -472,30 +476,6 @@ h1,h2,h3{letter-spacing:-.035em;font-weight:800;color:var(--fg)}
   transform-origin:0 0;
   pointer-events:none;
   background:inherit;
-}
-.preview-viewport .slot-hint{
-  position:absolute;
-  inset:0;
-  z-index:1;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:20px;
-  color:#A1A1AA;
-  font-size:12px;
-  gap:6px;
-}
-.preview-viewport.vp-flora .slot-hint{color:#EFE6E2}
-.preview-viewport.vp-cafe .slot-hint{color:#C9BFB3}
-.preview-viewport .slot-hint code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:11px;
-  color:#FAFAFA;
-  background:rgba(0,0,0,.35);
-  padding:3px 9px;
-  border-radius:5px;
 }
 
 /* Overlapping Phone Frame */
@@ -540,10 +520,7 @@ h1,h2,h3{letter-spacing:-.035em;font-weight:800;color:var(--fg)}
   height:100%;
   object-fit:cover;
   object-position:top center;
-  opacity:0;
-  transition:opacity .3s ease;
 }
-.phone-screen img.loaded{opacity:1}
 .phone-screen .live-fallback{
   position:absolute;
   inset:0;
@@ -802,10 +779,8 @@ section{
   height:100%;
   object-fit:cover;
   object-position:top center;
-  opacity:0;
-  transition:opacity .3s ease,transform .6s var(--ease);
+  transition:transform .6s var(--ease);
 }
-.sub-viewport img.sub-shot.loaded{opacity:1}
 .sub-preview:hover .sub-viewport img.sub-shot{transform:scale(1.015)}
 .sub-viewport.has-shot .sub-gallery{display:none}
 
@@ -1047,7 +1022,6 @@ section{
   .hero-stage{max-width:680px;width:100%;margin:0 auto}
   .proj-featured-grid{grid-template-columns:1fr;gap:28px}
   .proj-row,.proj-row.media-left{grid-template-columns:1fr;gap:28px}
-  .proj-row.media-left .proj-media{order:0}
   .proj-row .proj-media{order:-1}
   .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .step-item:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}
@@ -1182,15 +1156,14 @@ section{
         </div>
         <div class="preview-viewport" data-live-url="https://zzakaw3.github.io/vertex-motors/" data-base-width="1440" data-live-eager="1">
           <img
+            src="public/images/vertex-motors-desktop.webp"
             alt="Превью десктопной версии сайта VERTEX MOTORS"
             width="1440"
             height="900"
+            fetchpriority="high"
+            decoding="async"
             data-preview-img="vertexDesktop">
           <div class="live-fallback" aria-hidden="true"></div>
-          <div class="slot-hint">
-            <span>Скриншот VERTEX MOTORS (десктоп)</span>
-            <code>public/images/vertex-motors-desktop.webp</code>
-          </div>
         </div>
       </a>
 
@@ -1198,9 +1171,11 @@ section{
         <div class="phone-notch"></div>
         <div class="phone-screen" data-live-url="https://zzakaw3.github.io/vertex-motors/" data-base-width="390" data-live-eager="1">
           <img
+            src="public/images/vertex-motors-mobile.webp"
             alt=""
             width="390"
             height="780"
+            decoding="async"
             data-preview-img="vertexMobile">
           <div class="live-fallback"></div>
         </div>
@@ -1247,16 +1222,14 @@ section{
                   </div>
                   <div class="preview-viewport" data-live-url="https://zzakaw3.github.io/vertex-motors/" data-base-width="1440">
                     <img
+                      src="public/images/vertex-motors-desktop.webp"
                       alt="Первый экран сайта автосервиса VERTEX MOTORS на компьютере"
                       width="1440"
                       height="900"
                       loading="lazy"
+                      decoding="async"
                       data-preview-img="vertexDesktop">
                     <div class="live-fallback" aria-hidden="true"></div>
-                    <div class="slot-hint">
-                      <span>VERTEX MOTORS · Десктоп (1440 × 900 px)</span>
-                      <code>public/images/vertex-motors-desktop.webp</code>
-                    </div>
                   </div>
                 </div>
               </a>
@@ -1265,10 +1238,12 @@ section{
                 <div class="phone-notch"></div>
                 <div class="phone-screen" data-live-url="https://zzakaw3.github.io/vertex-motors/" data-base-width="390">
                   <img
+                    src="public/images/vertex-motors-mobile.webp"
                     alt=""
                     width="390"
                     height="780"
                     loading="lazy"
+                    decoding="async"
                     data-preview-img="vertexMobile">
                   <div class="live-fallback"></div>
                 </div>
@@ -1340,16 +1315,14 @@ section{
                 </div>
                 <div class="preview-viewport vp-flora" data-live-url="https://zzakaw3.github.io/flora/" data-base-width="1440">
                   <img
+                    src="public/images/flora-desktop.webp"
                     alt="Первый экран сайта цветочной студии FLORA"
                     width="1440"
                     height="900"
                     loading="lazy"
+                    decoding="async"
                     data-preview-img="floraDesktop">
                   <div class="live-fallback" aria-hidden="true"></div>
-                  <div class="slot-hint">
-                    <span>FLORA · Первый экран (1440 × 900 px)</span>
-                    <code>public/images/flora-desktop.webp</code>
-                  </div>
                 </div>
               </div>
             </a>
@@ -1359,13 +1332,15 @@ section{
                 <span>Каталог букетов · <strong>FLORA</strong></span>
                 <span>Сезонная коллекция</span>
               </div>
-              <div class="sub-viewport">
+              <div class="sub-viewport has-shot">
                 <img
                   class="sub-shot"
+                  src="public/images/flora-catalog.webp"
                   alt="Фрагмент каталога букетов сайта FLORA"
                   width="1200"
                   height="900"
                   loading="lazy"
+                  decoding="async"
                   data-optional-img="floraCatalog">
                 <div class="sub-gallery" aria-hidden="true">
                   <div class="sg-card">
@@ -1435,16 +1410,14 @@ section{
                 </div>
                 <div class="preview-viewport vp-cafe" data-live-url="https://zzakaw3.github.io/cafe/" data-base-width="1440">
                   <img
+                    src="public/images/cafe-desktop.webp"
                     alt="Первый экран сайта кофейни Мануфактура Кофе"
                     width="1440"
                     height="900"
                     loading="lazy"
+                    decoding="async"
                     data-preview-img="cafeDesktop">
                   <div class="live-fallback" aria-hidden="true"></div>
-                  <div class="slot-hint">
-                    <span>Мануфактура Кофе · Первый экран (1440 × 900 px)</span>
-                    <code>public/images/cafe-desktop.webp</code>
-                  </div>
                 </div>
               </div>
             </a>
@@ -1454,13 +1427,15 @@ section{
                 <span>Меню напитков · <strong>Мануфактура Кофе</strong></span>
                 <span>Signature Matcha &amp; Cold</span>
               </div>
-              <div class="sub-viewport">
+              <div class="sub-viewport has-shot">
                 <img
                   class="sub-shot"
+                  src="public/images/cafe-menu.webp"
                   alt="Фрагмент меню напитков сайта Мануфактура Кофе"
                   width="1200"
                   height="900"
                   loading="lazy"
+                  decoding="async"
                   data-optional-img="cafeMenu">
                 <div class="sub-gallery" aria-hidden="true">
                   <div class="sg-card is-matcha">
@@ -1728,16 +1703,15 @@ document.querySelectorAll("[data-preview-img]").forEach((img) => {
     img.remove();
     scheduleLiveFallback(container);
   };
-  const onLoad = () => {
-    if (img.naturalWidth > 0) img.classList.add("loaded");
-    else onFail();
-  };
-  img.addEventListener("load", onLoad, { once: true });
   img.addEventListener("error", onFail, { once: true });
-  if (src) {
+  if (!src) {
+    onFail();
+    return;
+  }
+  if (img.getAttribute("src") !== src) {
     img.src = src;
-    if (img.complete) onLoad();
-  } else {
+  }
+  if (img.complete && img.naturalWidth === 0) {
     onFail();
   }
 });
@@ -1747,21 +1721,20 @@ document.querySelectorAll("[data-optional-img]").forEach((img) => {
   const key = img.dataset.optionalImg;
   const viewport = img.closest(".sub-viewport");
   const src = CONFIG.images[key];
-  const onLoad = () => {
-    if (img.naturalWidth > 0) {
-      img.classList.add("loaded");
-      if (viewport) viewport.classList.add("has-shot");
-    } else {
-      img.remove();
-    }
-  };
-  img.addEventListener("load", onLoad, { once: true });
-  img.addEventListener("error", () => img.remove(), { once: true });
-  if (src) {
-    img.src = src;
-    if (img.complete) onLoad();
-  } else {
+  const onFail = () => {
     img.remove();
+    if (viewport) viewport.classList.remove("has-shot");
+  };
+  img.addEventListener("error", onFail, { once: true });
+  if (!src) {
+    onFail();
+    return;
+  }
+  if (img.getAttribute("src") !== src) {
+    img.src = src;
+  }
+  if (img.complete && img.naturalWidth === 0) {
+    onFail();
   }
 });
 
